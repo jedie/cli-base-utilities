@@ -181,6 +181,7 @@ It's easier to temporarily uninstall the hooks, create the release and install t
 
 [comment]: <> (✂✂✂ auto generated history start ✂✂✂)
 
+* [**dev**](https://github.com/jedie/cli-base-utilities/compare/v0.30.0...main)
 * [v0.30.0](https://github.com/jedie/cli-base-utilities/compare/v0.29.2...v0.30.0)
   * 2026-04-11 - Enhance print_version(): Add optional project_name and clean module name
 * [v0.29.2](https://github.com/jedie/cli-base-utilities/compare/v0.29.1...v0.29.2)
@@ -191,6 +192,9 @@ It's easier to temporarily uninstall the hooks, create the release and install t
   * 2026-04-09 - run_pip_audit(): Fill temp file directly from uv
   * 2026-04-09 - update requirements
   * 2026-04-09 - Apply project updates
+
+<details><summary>Expand older history entries ...</summary>
+
 * [v0.29.0](https://github.com/jedie/cli-base-utilities/compare/v0.28.0...v0.29.0)
   * 2026-03-28 - fix publishing
   * 2026-03-28 - fix CI
@@ -198,9 +202,6 @@ It's easier to temporarily uninstall the hooks, create the release and install t
   * 2026-03-28 - fix ruff
   * 2026-03-28 - deprecate shell completion
   * 2026-03-28 - Apply manageprojects updates
-
-<details><summary>Expand older history entries ...</summary>
-
 * [v0.28.0](https://github.com/jedie/cli-base-utilities/compare/v0.27.4...v0.28.0)
   * 2026-02-19 - Fix update_readme_history() by escape backslashes for markdown rendering
   * 2026-02-19 - Don't set "text=True" as default for subprocess.check_call()

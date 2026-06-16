@@ -13,3 +13,6 @@ __pycache__
 !.pre-commit-config.yaml
 !.pre-commit-hooks.yaml
 !.gitkeep
+
+# This is a library, not an application, so we don't need to check in the lock file:
+uv.lock
