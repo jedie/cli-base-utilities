@@ -16,7 +16,7 @@ from cli_base.cli_tools.subprocess_utils import verbose_check_output
 from cli_base.cli_tools.test_utils.assertion import assert_in
 
 
-BASE_WIDTH = 120
+BASE_WIDTH = 90  # Only so wide to fit rendering on github ;)
 
 FIX_TERM_DICT = dict(
     PYTHONUNBUFFERED='1',

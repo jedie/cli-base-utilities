@@ -44,7 +44,7 @@ class VersionInfoTestCase(BaseTestCase):
             non_git_path = temp_path / '.git'
             non_git_path.mkdir()
 
-            with NoColorEnvRich(), AssertLogs(self, loggers=('cli_base',)) as logs, RedirectOut() as buffer:
+            with NoColorEnvRich(width=150), AssertLogs(self, loggers=('cli_base',)) as logs, RedirectOut() as buffer:
                 print_version(module=cli_base, project_root=temp_path)
 
             assert_in(

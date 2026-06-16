@@ -39,27 +39,28 @@ usage: ./dev-cli.py [-h] {coverage,install,lint,mypy,nox,pip-audit,publish,shell
 
 
 
-╭─ options ────────────────────────────────────────────────────────────────────────────────╮
-│ -h, --help    show this help message and exit                                            │
-╰──────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ subcommands ────────────────────────────────────────────────────────────────────────────╮
-│ (required)                                                                               │
-│   • coverage  Run tests and show coverage report.                                        │
-│   • install   Install requirements and 'cli_base' via pip as editable.                   │
-│   • lint      Check/fix code style by run: "ruff check --fix"                            │
-│   • mypy      Run Mypy (configured in pyproject.toml)                                    │
-│   • nox       Run nox                                                                    │
-│   • pip-audit                                                                            │
-│               Run pip-audit check against current requirements files                     │
-│   • publish   Build and upload this project to PyPi                                      │
-│   • shell-completion                                                                     │
-│               Setup shell completion for this CLI (Currently only for bash and zsh)      │
-│   • test      Run unittests                                                              │
-│   • update    Update dependencies (uv.lock) and git pre-commit hooks                     │
-│   • update-test-snapshot-files                                                           │
-│               Update all test snapshot files (by remove and recreate all snapshot files) │
-│   • version   Print version and exit                                                     │
-╰──────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ options ──────────────────────────────────────────────────────────────────────────────╮
+│ -h, --help    show this help message and exit                                          │
+╰────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ subcommands ──────────────────────────────────────────────────────────────────────────╮
+│ (required)                                                                             │
+│   • coverage  Run tests and show coverage report.                                      │
+│   • install   Install requirements and 'cli_base' via pip as editable.                 │
+│   • lint      Check/fix code style by run: "ruff check --fix"                          │
+│   • mypy      Run Mypy (configured in pyproject.toml)                                  │
+│   • nox       Run nox                                                                  │
+│   • pip-audit                                                                          │
+│               Run pip-audit check against current requirements files                   │
+│   • publish   Build and upload this project to PyPi                                    │
+│   • shell-completion                                                                   │
+│               Setup shell completion for this CLI (Currently only for bash and zsh)    │
+│   • test      Run unittests                                                            │
+│   • update    Update dependencies (uv.lock) and git pre-commit hooks                   │
+│   • update-test-snapshot-files                                                         │
+│               Update all test snapshot files (by remove and recreate all snapshot      │
+│               files)                                                                   │
+│   • version   Print version and exit                                                   │
+╰────────────────────────────────────────────────────────────────────────────────────────╯
 ```
 [comment]: <> (✂✂✂ auto generated dev help end ✂✂✂)
 
@@ -72,21 +73,21 @@ usage: cli-base-utilities [-h] {shell-completion,update-readme-history,version}
 
 
 
-╭─ options ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ -h, --help   show this help message and exit                                                                         │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ subcommands ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ (required)                                                                                                           │
-│   • shell-completion                                                                                                 │
-│              Setup shell completion for this CLI (Currently only for bash and zsh)                                   │
-│   • update-readme-history                                                                                            │
-│              Update project history base on git commits/tags in README.md Will always exist with exit code 0 because │
-│              changed README is auto added to git.                                                                    │
-│                                                                                                                      │
-│              Also, callable via e.g.:                                                                                │
-│                  python -m cli_base update-readme-history -v                                                         │
-│   • version  Print version and exit                                                                                  │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ options ──────────────────────────────────────────────────────────────────────────────╮
+│ -h, --help   show this help message and exit                                           │
+╰────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ subcommands ──────────────────────────────────────────────────────────────────────────╮
+│ (required)                                                                             │
+│   • shell-completion                                                                   │
+│              Setup shell completion for this CLI (Currently only for bash and zsh)     │
+│   • update-readme-history                                                              │
+│              Update project history base on git commits/tags in README.md Will always  │
+│              exist with exit code 0 because changed README is auto added to git.       │
+│                                                                                        │
+│              Also, callable via e.g.:                                                  │
+│                  python -m cli_base update-readme-history -v                           │
+│   • version  Print version and exit                                                    │
+╰────────────────────────────────────────────────────────────────────────────────────────╯
 ```
 [comment]: <> (✂✂✂ auto generated main help end ✂✂✂)
 
@@ -99,29 +100,32 @@ usage: ./demo-cli.py [-h] {demo-endless-loop,demo-verbose-check-output-error,edi
 
 
 
-╭─ options ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ -h, --help         show this help message and exit                                                                   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ subcommands ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ (required)                                                                                                           │
-│   • demo-endless-loop                                                                                                │
-│                    Just a useless example command, used in systemd DEMO: It just print some information in a endless │
-│                    loop.                                                                                             │
-│   • demo-verbose-check-output-error                                                                                  │
-│                    DEMO for a error calling cli_base.cli_tools.subprocess_utils.verbose_check_output()               │
-│   • edit-settings  Edit the settings file. On first call: Create the default one.                                    │
-│   • print-settings                                                                                                   │
-│                    Display (anonymized) MQTT server username and password                                            │
-│   • systemd-debug  Print Systemd service template + context + rendered file content.                                 │
-│   • systemd-logs   List and follow logs of systemd service. (May need sudo)                                          │
-│   • systemd-remove                                                                                                   │
-│                    Write Systemd service file, enable it and (re-)start the service. (May need sudo)                 │
-│   • systemd-setup  Write Systemd service file, enable it and (re-)start the service. (May need sudo)                 │
-│   • systemd-status                                                                                                   │
-│                    Display status of systemd service. (May need sudo)                                                │
-│   • systemd-stop   Stops the systemd service. (May need sudo)                                                        │
-│   • version        Print version and exit                                                                            │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ options ──────────────────────────────────────────────────────────────────────────────╮
+│ -h, --help         show this help message and exit                                     │
+╰────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ subcommands ──────────────────────────────────────────────────────────────────────────╮
+│ (required)                                                                             │
+│   • demo-endless-loop                                                                  │
+│                    Just a useless example command, used in systemd DEMO: It just print │
+│                    some information in a endless loop.                                 │
+│   • demo-verbose-check-output-error                                                    │
+│                    DEMO for a error calling                                            │
+│                    cli_base.cli_tools.subprocess_utils.verbose_check_output()          │
+│   • edit-settings  Edit the settings file. On first call: Create the default one.      │
+│   • print-settings                                                                     │
+│                    Display (anonymized) MQTT server username and password              │
+│   • systemd-debug  Print Systemd service template + context + rendered file content.   │
+│   • systemd-logs   List and follow logs of systemd service. (May need sudo)            │
+│   • systemd-remove                                                                     │
+│                    Write Systemd service file, enable it and (re-)start the service.   │
+│                    (May need sudo)                                                     │
+│   • systemd-setup  Write Systemd service file, enable it and (re-)start the service.   │
+│                    (May need sudo)                                                     │
+│   • systemd-status                                                                     │
+│                    Display status of systemd service. (May need sudo)                  │
+│   • systemd-stop   Stops the systemd service. (May need sudo)                          │
+│   • version        Print version and exit                                              │
+╰────────────────────────────────────────────────────────────────────────────────────────╯
 ```
 [comment]: <> (✂✂✂ auto generated demo help end ✂✂✂)
 
@@ -181,7 +185,9 @@ It's easier to temporarily uninstall the hooks, create the release and install t
 
 [comment]: <> (✂✂✂ auto generated history start ✂✂✂)
 
-* [**dev**](https://github.com/jedie/cli-base-utilities/compare/v0.30.0...main)
+* [v0.31.0](https://github.com/jedie/cli-base-utilities/compare/v0.30.0...v0.31.0)
+  * 2026-06-16 - Enhance README utils
+  * 2026-06-16 - remove lock file from git
 * [v0.30.0](https://github.com/jedie/cli-base-utilities/compare/v0.29.2...v0.30.0)
   * 2026-04-11 - Enhance print_version(): Add optional project_name and clean module name
 * [v0.29.2](https://github.com/jedie/cli-base-utilities/compare/v0.29.1...v0.29.2)
