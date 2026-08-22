@@ -16,7 +16,7 @@ from cli_base.cli_tools.subprocess_utils import ToolsExecutor
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_OPTIONS = ('--strict', '--require-hashes', '--disable-pip')
+DEFAULT_OPTIONS = ('--strict', '--skip-editable', '--disable-pip')
 
 
 def run_pip_audit(base_path: Path | None = None, verbosity: int = 0):

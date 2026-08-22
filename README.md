@@ -193,7 +193,8 @@ It's easier to temporarily uninstall the hooks, create the release and install t
 
 [comment]: <> (✂✂✂ auto generated history start ✂✂✂)
 
-* [**dev**](https://github.com/jedie/cli-base-utilities/compare/v0.31.0...main)
+* [v0.31.1](https://github.com/jedie/cli-base-utilities/compare/v0.31.0...v0.31.1)
+  * 2026-08-22 - Fix "pip-audit" command
   * 2026-08-22 - apply projects upgrades
 * [v0.31.0](https://github.com/jedie/cli-base-utilities/compare/v0.30.0...v0.31.0)
   * 2026-06-16 - Enhance README utils

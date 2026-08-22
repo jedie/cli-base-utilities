@@ -34,7 +34,7 @@ class RunPipAuditTestCase(TestCase):
                 [
                     '.../pip-audit',
                     '--strict',
-                    '--require-hashes',
+                    '--skip-editable',
                     '--disable-pip',
                     '-r',
                     '/tmp/requirements<rnd>.txt',
