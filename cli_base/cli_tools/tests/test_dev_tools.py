@@ -76,7 +76,7 @@ class DevToolsTestCase(TestCase):
             stdout,
             parts=(
                 'nox --help',
-                'usage: nox [-h]',
+                'usage: nox',
             ),
         )
 

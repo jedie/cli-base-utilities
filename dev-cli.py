@@ -16,15 +16,31 @@ import shlex
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 
 assert sys.version_info >= (3, 12), f'Python version {sys.version_info} is too old!'
 
+# script name defined in pyproject.toml as [console_scripts]
+PROJECT_SHELL_SCRIPT = 'cli_base.cli_dev'
+
 BASE_PATH = Path(__file__).resolve().parent
 
 # Create and use  "/.venv/" for virtualenv:
 VIRTUAL_ENV = str(BASE_PATH / '.venv')
+
+LOCK_FILE_PATH = BASE_PATH / 'uv.lock'
+LOCK_MAX_AGE = 60 * 60 * 24  # 24h
+
+
+def do_auto_uv_upgrade():
+    if 'NO_AUTO_UV_UPGRADE' in os.environ:
+        return False
+    if not LOCK_FILE_PATH.is_file():
+        return True
+    mtime = LOCK_FILE_PATH.stat().st_mtime
+    return mtime < time.time() - LOCK_MAX_AGE
 
 
 def print_uv_error_and_exit():
@@ -63,9 +79,14 @@ def main(argv):
         # Activate git pre-commit hooks:
         verbose_check_call(uv_bin, 'run', '--active', '-m', 'pre_commit', 'install')
 
+    # Use "always" latest versions for local development:
+    if do_auto_uv_upgrade():
+        verbose_check_call(uv_bin, 'lock', '--upgrade')
+        verbose_check_call(uv_bin, 'audit')
+
     # Call our entry point CLI:
     try:
-        verbose_check_call(uv_bin, 'run', '--active', '-m', 'cli_base.cli_dev', *argv[1:])
+        verbose_check_call(uv_bin, 'run', '--active', '-m', PROJECT_SHELL_SCRIPT, *argv[1:])
     except subprocess.CalledProcessError as err:
         sys.exit(err.returncode)
     except KeyboardInterrupt:

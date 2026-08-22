@@ -45,8 +45,7 @@ exclude-newer = "1 week"
 [tool.uv.exclude-newer-package]
 # Exclude own packages from the "exclude-newer" rule and
 # add external packages temporarily to fix known issues or current CVEs
-uv = "2026-04-10T12:00:00Z"
-cryptography = "2026-04-08T12:00:00Z"
+cryptography = "2026-08-22T12:00:00Z"
 
 
 [tool.cli_base.pip_audit]
@@ -119,11 +118,13 @@ quote-style = "single"
 
 
 [tool.coverage.run]
+# https://coverage.readthedocs.io/en/latest/config.html#run
 branch = true
 parallel = true
 concurrency = ["multiprocessing"]
 source = ['.']
 command_line = '-m unittest --verbose --locals --buffer'
+data_file = ".coverage_data/.coverage"
 
 [tool.coverage.report]
 omit = ['.*', '*/tests/*', 'noxfile.py']
@@ -165,6 +166,7 @@ applied_migrations = [
     "ae7c1ba", # 2025-12-16T19:28:11+01:00
     "69ee933", # 2026-03-28T10:01:57+01:00
     "3cbc419", # 2026-04-09T17:37:01+02:00
+    "328b804", # 2026-08-22T10:57:40+02:00
 ]
 
 [manageprojects.cookiecutter_context.cookiecutter]

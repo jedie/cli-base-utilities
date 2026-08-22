@@ -1,3 +1,4 @@
+
 name: tests
 permissions:
   contents: read
@@ -15,8 +16,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest] # TODO: macos-latest, windows-latest
         python-version: ["3.14", "3.13", "3.12"]
+        os: [ubuntu-latest, macos-latest] # TODO: windows-latest
     runs-on: ${{ matrix.os }}
     steps:
     - name: Checkout

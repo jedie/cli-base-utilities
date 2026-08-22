@@ -25,4 +25,10 @@ def tests(session: Session):
         session.python,
         env={'UV_PROJECT_ENVIRONMENT': session.virtualenv.location},
     )
+    # uv audit it fast, so run it every time:
+    session.run(
+        'uv',
+        'audit',
+        env={'UV_PROJECT_ENVIRONMENT': session.virtualenv.location},
+    )
     session.run('python', '-m', 'coverage', 'run', '--context', f'py{session.python}')
