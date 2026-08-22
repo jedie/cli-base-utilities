@@ -67,8 +67,10 @@ class DeserializeTestCase(TestCase):
             [
                 "INFO:cli_base.toml_settings.deserialize:Missing 'one' in toml config, use default: 'foo'",
                 "INFO:cli_base.toml_settings.deserialize:Take over 'two' from user toml setting",
-                'ERROR:cli_base.toml_settings.deserialize:Toml value three=666 is type '
-                "'int' but must be type 'str' -> ignored and use default value!",
+                (
+                    'ERROR:cli_base.toml_settings.deserialize:Toml value three=666 is type '
+                    "'int' but must be type 'str' -> ignored and use default value!"
+                ),
                 'DEBUG:cli_base.toml_settings.deserialize:Default value 123 also used in toml file, ok.',
             ],
         )
@@ -166,12 +168,12 @@ class DeserializeTestCase(TestCase):
             logs.output,
             [
                 "INFO:cli_base.toml_settings.deserialize:Missing 'foo' in toml config, use default: 'bar'",
-                "ERROR:cli_base.toml_settings.deserialize:Toml value number='Not a "
+                ("ERROR:cli_base.toml_settings.deserialize:Toml value number='Not a "
                 "Number!' is type 'str' but must be type 'int' -> ignored and use default "
-                'value!',
+                'value!'),
                 "INFO:cli_base.toml_settings.deserialize:Take over 'something' from user toml setting",
-                'INFO:cli_base.toml_settings.deserialize:Missing complete sub dataclass '
-                "'sub_class_three' in toml config",
+                ('INFO:cli_base.toml_settings.deserialize:Missing complete sub dataclass '
+                "'sub_class_three' in toml config"),
             ],
         )
 
@@ -201,9 +203,9 @@ class DeserializeTestCase(TestCase):
         self.assertEqual(
             logs.output,
             [
-                'ERROR:cli_base.toml_settings.deserialize:'
+                ('ERROR:cli_base.toml_settings.deserialize:'
                 "Toml value flag='no boolean' is not a boolean"
-                ' -> ignored and use default value: False'
+                ' -> ignored and use default value: False')
             ],
         )
 
@@ -231,8 +233,8 @@ class DeserializeTestCase(TestCase):
         self.assertEqual(
             logs.output,
             [
-                "INFO:cli_base.toml_settings.deserialize:Missing 'foobar' in toml config,"
-                f' use default: {Path("/default/path")!r}'
+                ("INFO:cli_base.toml_settings.deserialize:Missing 'foobar' in toml config,"
+                f' use default: {Path("/default/path")!r}')
             ],
         )
 

@@ -35,31 +35,37 @@ TODO: Document all features here ;)
 
 [comment]: <> (✂✂✂ auto generated dev help start ✂✂✂)
 ```
-usage: ./dev-cli.py [-h] {coverage,install,lint,mypy,nox,pip-audit,publish,shell-completion,test,update,update-test-snapshot-files,version}
+usage: ./dev-cli.py [-h] {coverage,install,lint,mypy,nox,pip-audit,publish,shell-completion,test,update,update-readme-history,update-test-snapshot-files,version}
 
 
 
 ╭─ options ──────────────────────────────────────────────────────────────────────────────╮
-│ -h, --help    show this help message and exit                                          │
+│ -h, --help     show this help message and exit                                         │
 ╰────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ subcommands ──────────────────────────────────────────────────────────────────────────╮
 │ (required)                                                                             │
-│   • coverage  Run tests and show coverage report.                                      │
-│   • install   Install requirements and 'cli_base' via pip as editable.                 │
-│   • lint      Check/fix code style by run: "ruff check --fix"                          │
-│   • mypy      Run Mypy (configured in pyproject.toml)                                  │
-│   • nox       Run nox                                                                  │
-│   • pip-audit                                                                          │
-│               Run pip-audit check against current requirements files                   │
-│   • publish   Build and upload this project to PyPi                                    │
+│   • coverage   Run tests and show coverage report.                                     │
+│   • install    Install requirements and 'cli_base' via pip as editable.                │
+│   • lint       Check/fix code style by run: "ruff check --fix"                         │
+│   • mypy       Run Mypy (configured in pyproject.toml)                                 │
+│   • nox        Run nox                                                                 │
+│   • pip-audit  Run pip-audit check against current requirements files                  │
+│   • publish    Build and upload this project to PyPi                                   │
 │   • shell-completion                                                                   │
-│               Setup shell completion for this CLI (Currently only for bash and zsh)    │
-│   • test      Run unittests                                                            │
-│   • update    Update dependencies (uv.lock) and git pre-commit hooks                   │
+│                Setup shell completion for this CLI (Currently only for bash and zsh)   │
+│   • test       Run unittests                                                           │
+│   • update     Update dependencies (uv.lock) and git pre-commit hooks                  │
+│   • update-readme-history                                                              │
+│                Update project history base on git commits/tags in README.md            │
+│                                                                                        │
+│                Will be exited with 1 if the README.md was updated otherwise with 0.    │
+│                                                                                        │
+│                Also, callable via e.g.:                                                │
+│                    python -m cli_base update-readme-history -v                         │
 │   • update-test-snapshot-files                                                         │
-│               Update all test snapshot files (by remove and recreate all snapshot      │
-│               files)                                                                   │
-│   • version   Print version and exit                                                   │
+│                Update all test snapshot files (by remove and recreate all snapshot     │
+│                files)                                                                  │
+│   • version    Print version and exit                                                  │
 ╰────────────────────────────────────────────────────────────────────────────────────────╯
 ```
 [comment]: <> (✂✂✂ auto generated dev help end ✂✂✂)
@@ -81,8 +87,10 @@ usage: cli-base-utilities [-h] {shell-completion,update-readme-history,version}
 │   • shell-completion                                                                   │
 │              Setup shell completion for this CLI (Currently only for bash and zsh)     │
 │   • update-readme-history                                                              │
-│              Update project history base on git commits/tags in README.md Will always  │
-│              exist with exit code 0 because changed README is auto added to git.       │
+│              Update project history base on git commits/tags in README.md              │
+│                                                                                        │
+│              Will always exist with exit code 0 because changed README is auto added   │
+│              to git.                                                                   │
 │                                                                                        │
 │              Also, callable via e.g.:                                                  │
 │                  python -m cli_base update-readme-history -v                           │
@@ -185,6 +193,8 @@ It's easier to temporarily uninstall the hooks, create the release and install t
 
 [comment]: <> (✂✂✂ auto generated history start ✂✂✂)
 
+* [**dev**](https://github.com/jedie/cli-base-utilities/compare/v0.31.0...main)
+  * 2026-08-22 - apply projects upgrades
 * [v0.31.0](https://github.com/jedie/cli-base-utilities/compare/v0.30.0...v0.31.0)
   * 2026-06-16 - Enhance README utils
   * 2026-06-16 - remove lock file from git
@@ -193,14 +203,14 @@ It's easier to temporarily uninstall the hooks, create the release and install t
 * [v0.29.2](https://github.com/jedie/cli-base-utilities/compare/v0.29.1...v0.29.2)
   * 2026-04-10 - Bugfix fallback to default Path instance
   * 2026-04-10 - update requirements
+
+<details><summary>Expand older history entries ...</summary>
+
 * [v0.29.1](https://github.com/jedie/cli-base-utilities/compare/v0.29.0...v0.29.1)
   * 2026-04-09 - fix tests
   * 2026-04-09 - run_pip_audit(): Fill temp file directly from uv
   * 2026-04-09 - update requirements
   * 2026-04-09 - Apply project updates
-
-<details><summary>Expand older history entries ...</summary>
-
 * [v0.29.0](https://github.com/jedie/cli-base-utilities/compare/v0.28.0...v0.29.0)
   * 2026-03-28 - fix publishing
   * 2026-03-28 - fix CI
