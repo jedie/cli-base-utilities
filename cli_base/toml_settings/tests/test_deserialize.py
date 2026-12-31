@@ -11,6 +11,28 @@ from cli_base.toml_settings.tests.fixtures import ComplexExample, PathExample, S
 
 
 class DeserializeTestCase(TestCase):
+    def test_toml2dataclass_native_values(self):
+        instance = ComplexExample()
+        source = (
+            'foo = "changed"\n'
+            '[sub_class_one]\n'
+            'number = 8_883  # custom port\n'
+            '[sub_class_two]\n'
+            'something = 1.5\n'
+            '[sub_class_three]\n'
+            'one_value = false\n'
+        )
+        document = tomlkit.loads(source)
+        self.assertFalse(toml2dataclass(document=document, instance=instance))
+
+        # socket.getaddrinfo requires a native int for a numeric port (issue #115).
+        self.assertIs(type(instance.sub_class_one.number), int)
+        self.assertEqual(instance.sub_class_one.number, 8883)
+        self.assertIs(type(instance.foo), str)
+        self.assertIs(type(instance.sub_class_two.something), float)
+        self.assertIs(instance.sub_class_three.one_value, False)
+        self.assertEqual(tomlkit.dumps(document), source)
+
     def test_toml2dataclass_simple(self):
         instance = SimpleExample()
         data = dataclasses.asdict(instance)
