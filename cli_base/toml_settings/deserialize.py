@@ -84,18 +84,18 @@ def toml2dataclass(*, document: TOMLDocument | Table, instance, _changed=False) 
             else:
                 logger.info('Take over %r for %r from user toml setting', doc_value, field_name)
                 setattr(instance, field_name, doc_value)
-        elif not isinstance(field_value, type(doc_value.unwrap())):
+        elif not isinstance(field_value, type(value := doc_value.unwrap())):
             logger.error(
                 'Toml value %s=%r is type %r but must be type %r -> ignored and use default value!',
                 field_name,
                 doc_value,
-                type(doc_value.unwrap()).__name__,
+                type(value).__name__,
                 type(field_value).__name__,
             )
             document[field_name] = field_value  # Add default one
             _changed = True
         else:
             logger.info('Take over %r from user toml setting', field_name)
-            setattr(instance, field_name, doc_value)
+            setattr(instance, field_name, value)
 
     return _changed
