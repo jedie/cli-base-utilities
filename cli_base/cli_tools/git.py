@@ -473,14 +473,41 @@ class Git:
         result = [GitLogLineUtil.from_line(line) for line in lines]
         return result
 
-    def get_tag_history(self, verbose=False) -> list[GitHistoryEntry]:
-        tag_infos: GitTagInfos = self.get_tag_infos(verbose=verbose)
+    def get_tag_history(self, verbose=False, *, first_commit_hash: str | None = None) -> list[GitHistoryEntry]:
+        descendants = None
+        if first_commit_hash is None:
+            tag_infos = self.get_tag_infos(verbose=verbose)
+            first_commit = self.first_commit_info()
+        else:
+            if not isinstance(first_commit_hash, str) or not re.fullmatch(r'[0-9a-fA-F]{4,64}', first_commit_hash):
+                raise ValueError('first_commit must be a Git commit hash')
+            hashes = self.git_verbose_check_output(
+                'rev-parse', f'--disambiguate={first_commit_hash}', verbose=verbose
+            ).splitlines()
+            if (
+                len(hashes) != 1
+                or self.git_verbose_check_output('cat-file', '-t', hashes[0], verbose=verbose).strip() != 'commit'
+            ):
+                raise ValueError('first_commit must identify a single commit')
+            first_commit_hash = hashes[0]
+            self.git_verbose_check_call('merge-base', '--is-ancestor', first_commit_hash, 'HEAD', verbose=verbose)
+            # A later merge can bring in commits from a branch that predates the fork.
+            descendants = set(
+                self.git_verbose_check_output(
+                    'log', '--ancestry-path', '--format=%h', f'{first_commit_hash}..HEAD', verbose=verbose
+                ).splitlines()
+            )
+            line = self.git_verbose_check_output(
+                'show', '-s', f'--format={GitLogLineUtil.FORMAT}', first_commit_hash, '--', verbose=verbose
+            )
+            first_commit = GitLogLineUtil.from_line(line.strip())
+            raw_tags = self.git_verbose_check_output(
+                'tag', '--contains', first_commit_hash, '--merged', 'HEAD', verbose=verbose
+            )
+            tag_infos = GitTagInfos.from_raw_tags(raw_tags.splitlines())
+
         tags = tag_infos.get_releases(reverse=True)
-
-        # Get the first commit:
-        first_commit: GitLogLine = self.first_commit_info()
-
-        # Add the fist commit as a "fake" tag.
+        # Add the first commit as a "fake" tag.
         # This is needed to collect all commits before the first tag!
         tags.append(GitTagInfo(raw_tag=first_commit.hash))
 
@@ -496,6 +523,9 @@ class Git:
                 verbose=False,
                 exit_on_error=True,
             )
+
+            if descendants is not None:
+                log_lines = [line for line in log_lines if line.hash in descendants]
 
             if next == first_commit.hash:
                 # This is the first commit "fake" tag -> add the first commit, too.

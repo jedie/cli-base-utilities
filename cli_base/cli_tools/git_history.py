@@ -120,6 +120,7 @@ def get_git_history(
     *,
     git: Git,
     current_version: str,
+    first_commit: str | None = None,
     add_author: bool = True,
     skip_prefixes: tuple[str, ...] = ('Release as', 'Prepare release'),
     verbose: bool = False,
@@ -130,7 +131,7 @@ def get_git_history(
     main_branch_name = git.get_main_branch_name(verbose=False)
     project_info = git.get_project_info(verbose=False)
     if project_info:
-        tags_history: list[GitHistoryEntry] = git.get_tag_history(verbose=verbose)
+        tags_history: list[GitHistoryEntry] = git.get_tag_history(verbose=verbose, first_commit_hash=first_commit)
         renderer = TagHistoryRenderer(
             current_version=current_version,
             skip_prefixes=skip_prefixes,
@@ -158,6 +159,7 @@ def update_readme_history(
 
         [tool.cli_base]
         version_module_name = "cli_base"
+        # first_commit = "a1b2c3d"  # Optional inclusive starting commit, e.g. after a fork.
 
     The `README.md` must contain these markers:
 
@@ -195,10 +197,11 @@ def update_readme_history(
     if verbosity > 1:
         print(f'{current_version=}')
 
-    git = Git()
+    first_commit = get_pyproject_config(section=('tool', 'cli_base', 'first_commit'), base_path=base_path)
     git_history = get_git_history(
         git=git,
         current_version=current_version,
+        first_commit=first_commit,
         add_author=False,
         verbose=verbosity > 1,
     )
